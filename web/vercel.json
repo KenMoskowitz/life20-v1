@@ -10,6 +10,8 @@
     { "source": "/life20-website", "destination": "/", "permanent": true },
     { "source": "/the-9-variables", "destination": "/the-9-skills", "permanent": true },
     { "source": "/login", "destination": "https://portal.thelife20.com/portal", "permanent": false },
+    { "source": "/advisory", "destination": "https://calendly.com/thelife_20/1-1-session-existing-clients", "permanent": false },
+    { "source": "/advisory/", "destination": "https://calendly.com/thelife_20/1-1-session-existing-clients", "permanent": false },
     { "source": "/board", "destination": "https://portal.thelife20.com/portal/board", "permanent": false },
     { "source": "/board/:path*", "destination": "https://portal.thelife20.com/portal/board", "permanent": false },
     { "source": "/forms/:path*", "destination": "https://laura-kelly.mykajabi.com/forms/:path*", "permanent": false }
