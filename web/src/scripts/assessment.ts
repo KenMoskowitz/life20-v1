@@ -1,6 +1,11 @@
 import { assessmentVariables } from '../data/assessmentVariables';
 import { assessmentIntro, assessmentQuestionCopy, resultsCopy, bandForCapacity } from '../data/assessmentCopy';
 
+function track(name: string, params: Record<string, unknown> = {}) {
+  const w = window as unknown as { l20track?: (n: string, p: Record<string, unknown>) => void };
+  if (w.l20track) w.l20track(name, params);
+}
+
 // The results page sends people to the Clarity Call page, which explains the
 // call and embeds the booking calendar.
 const CLARITY_CALL_URL = '/clarity';
@@ -106,6 +111,7 @@ function renderIntro() {
   `;
   triggerCupFill();
   document.getElementById('assess-begin')!.addEventListener('click', () => {
+    track('assessment_start');
     screen = 'question';
     currentIndex = 0;
     pendingScore = scores[0] ?? 5;
@@ -167,6 +173,7 @@ function renderQuestion() {
   document.getElementById('assess-next')!.addEventListener('click', () => {
     scores[currentIndex] = pendingScore;
     if (isLast) {
+      track('assessment_complete');
       screen = 'results';
     } else {
       currentIndex += 1;
@@ -343,6 +350,7 @@ async function renderResults() {
       const data = await res.json().catch(() => ({ ok: false }));
 
       if (res.ok && data.ok) {
+        track('assessment_email', { content_name: leverage.name });
         status.textContent = `Sent. Check ${email} for your results.`;
         const nextMoveBox = document.getElementById('assess-next-move');
         if (nextMoveBox) {
