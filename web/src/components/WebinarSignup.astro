@@ -63,6 +63,7 @@ const useZoomLink = !(zoomConfigured && event.zoomWebinarId) && event.zoomRegist
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.ws-zoom');
     if (a && window.fbq) window.fbq('trackCustom', 'WebinarRegisterClick', { content_name: a.dataset.webinar });
+    if (a && window.l20track) window.l20track('webinar_register_click', { content_name: a.dataset.webinar });
   });
 
   // Lock the button after the first tap, so a double tap can't sign someone

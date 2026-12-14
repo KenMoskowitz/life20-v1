@@ -244,5 +244,6 @@ const proof = [quotes.gail, quotes.michelle, quotes.ken];
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
     if (window.fbq) window.fbq('track', 'Schedule', { content_name: 'Clarity Call' });
+    if (window.l20track) window.l20track('clarity_call_booked', { content_name: 'Clarity Call' });
   });
 </script>

@@ -419,6 +419,7 @@ const description = 'Rate each area of your life from 1 to 10 and see where you 
       sendStatus.className = 'wl-status ok';
       sendStatus.textContent = 'Sent! Check your inbox for your wheel.';
       if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Wheel of Life' });
+      if (window.l20track) window.l20track('generate_lead', { content_name: 'Wheel of Life' });
     } catch (err) {
       sendStatus.textContent = 'That didn’t send. Please try again, or download your wheel below.';
     } finally {
