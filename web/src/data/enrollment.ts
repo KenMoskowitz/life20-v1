@@ -4,6 +4,9 @@
 
 export const nextGroup = {
   startLabel: 'Tuesday, January 12',
+  // The same first and last session as dates, for search engines.
+  startsOn: '2027-01-12',
+  endsOn: '2027-02-16',
   schedule: [
     { label: 'January', dates: 'Jan 12, Jan 19, Jan 26' },
     { label: 'February', dates: 'Feb 2, Feb 9, Feb 16' },

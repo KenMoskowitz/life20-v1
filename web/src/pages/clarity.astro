@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, laura, organization, PERSON_ID, SITE } from '../data/schema';
 import { quotes, proofPoints } from '../data/quotes';
 
 // The free Clarity Call page (thelife20.com/clarity), the link Laura shares
@@ -34,8 +35,23 @@ const steps = [
 ];
 
 const proof = [quotes.gail, quotes.michelle, quotes.ken];
+
+const jsonLd = graph(
+  {
+    '@type': 'Service',
+    '@id': `${SITE}/clarity#service`,
+    name: 'Free Clarity Call with Laura Kelly',
+    serviceType: 'Free coaching consultation',
+    description,
+    url: `${SITE}/clarity`,
+    provider: { '@id': PERSON_ID },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${SITE}/clarity` },
+  },
+  laura,
+  organization,
+);
 ---
-<BaseLayout ogImage="https://thelife20.com/assets/og-clarity.jpg" title={title} description={description} canonicalUrl="https://thelife20.com/clarity" bare>
+<BaseLayout ogImage="https://thelife20.com/assets/og-clarity.jpg" title={title} description={description} canonicalUrl="https://thelife20.com/clarity" jsonLd={jsonLd} bare>
   {/* Slim sticky header: a way to learn about Laura without leaving the booking page. */}
   <header class="cl-bar" slot="header">
     <a class="cl-bar-mark" href="/">Life <em>2.0</em></a>
