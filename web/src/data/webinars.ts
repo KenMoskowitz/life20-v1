@@ -32,15 +32,17 @@ export const betterMentalHealth: WebinarEvent = {
 // The monthly free training at /blueprint. Change the date
 // and Zoom details here each month; the page, the confirmation email and the
 // calendar invite all read from this one place.
-// Dec 3, 2026 is after US daylight saving ends (Nov 1), so Pacific is PST, UTC-8.
+// Jan 16, 2027 is in US standard time, so Pacific is PST, UTC-8.
+// No Zoom webinar is set up for this date yet, so sign-ups use the site's own
+// form and confirmation email, and the team alert flags that each person needs
+// the joining link. Add zoomWebinarId (and zoomRegistrationUrl) once the Zoom
+// webinar for Jan 16 exists.
 export const findYourNextLevel: WebinarEvent = {
   slug: 'blueprint',
-  title: 'Winning at Work, Missing at Home',
-  startsAt: '2026-12-03T11:00:00-08:00',
-  endsAt: '2026-12-03T12:15:00-08:00',
+  title: 'How to Embrace 2027 and Make This a Year You Will Never Forget',
+  startsAt: '2027-01-16T11:00:00-08:00',
+  endsAt: '2027-01-16T12:15:00-08:00',
   timeZone: 'America/Los_Angeles',
-  zoomWebinarId: '81086897900',
-  zoomRegistrationUrl: 'https://us02web.zoom.us/webinar/register/WN_hc_DQ_aBRvqlA4uUG3_kng',
 };
 
 export const codeWebinars: Record<string, WebinarEvent> = {
