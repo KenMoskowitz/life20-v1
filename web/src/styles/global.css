@@ -176,6 +176,9 @@ h1, h2, h3, p { margin: 0; }
 footer.site-footer { padding: 40px clamp(24px,5vw,72px) 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--ink-soft); font: 400 20px/1.5 var(--sans); }
 footer.site-footer .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
 footer.site-footer .foot-links a:hover { color: var(--forest); }
+footer.site-footer .foot-social { display: flex; gap: 6px; }
+footer.site-footer .foot-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink-soft); transition: color .2s, background-color .2s; }
+footer.site-footer .foot-social a:hover, footer.site-footer .foot-social a:focus-visible { color: var(--forest); background: var(--paper-warm); }
 
 /* GENERIC SECTION / CARD UTILITIES for interior pages */
 .section { padding: 80px clamp(24px,5vw,72px); }
@@ -528,6 +531,7 @@ footer.site-footer .foot-links a:hover { color: var(--forest); }
   .journal-card { padding: 26px 24px; }
 
   footer.site-footer { flex-direction: column; align-items: flex-start; gap: 20px; }
+  footer.site-footer .foot-social { margin-left: -9px; } /* line the icons up with the text above */
 
   /* Assessment: these rows ran out of horizontal room and collided */
   .assess-shell { padding: 0 clamp(20px,5vw,72px) 72px; }
