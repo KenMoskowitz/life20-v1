@@ -4,7 +4,7 @@ import vercel from '@astrojs/vercel';
 
 // Route paths (relative to site root) always excluded from the sitemap and
 // marked noindex. Keep in sync with the `noindex` prop passed to BaseLayout.
-export const NOINDEX_PATHS = ['/application-received', '/assessment', '/journal', '/the-9-skills', '/collective', '/wheel', '/confidence', '/subscribe'];
+export const NOINDEX_PATHS = ['/application-received', '/blueprint/thank-you', '/assessment', '/journal', '/the-9-skills', '/collective', '/wheel', '/confidence', '/subscribe'];
 
 // Some pages are only indexable once their CMS content is real. The webinar
 // landing page marks itself noindex until its status is Upcoming or Replay,
@@ -44,6 +44,9 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         ![...NOINDEX_PATHS, ...cmsExcluded].some((path) => page.includes(path)),
+      // Pages declare their canonical address without a trailing slash, so
+      // the sitemap must list them the same way or Google sees two addresses.
+      serialize: (item) => ({ ...item, url: item.url.replace(/(?<=\.com\/.+)\/$/, '') }),
     }),
   ],
 });

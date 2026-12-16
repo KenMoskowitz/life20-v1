@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, laura, organization, ORG_ID, PERSON_ID, SITE } from '../data/schema';
 import QuoteWall from '../components/QuoteWall.astro';
 import { quotes } from '../data/quotes';
 import { nextGroup } from '../data/enrollment';
@@ -22,6 +23,35 @@ const pixelEvent = joined
 // The next group's dates live in src/data/enrollment.ts, shared with /join.
 const nextStart = nextGroup.startLabel;
 const schedule = nextGroup.schedule;
+
+const jsonLd = graph(
+  {
+    '@type': 'Course',
+    '@id': `${SITE}/access-your-next-level#course`,
+    name: 'Access Your Next Level',
+    description,
+    url: `${SITE}/access-your-next-level`,
+    provider: { '@id': ORG_ID },
+    offers: {
+      '@type': 'Offer',
+      category: 'Paid',
+      price: '1500',
+      priceCurrency: 'USD',
+      url: `${SITE}/access-your-next-level`,
+      availability: 'https://schema.org/LimitedAvailability',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      startDate: nextGroup.startsOn,
+      endDate: nextGroup.endsOn,
+      instructor: { '@id': PERSON_ID },
+      courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', repeatCount: 6, startDate: nextGroup.startsOn, endDate: nextGroup.endsOn },
+    },
+  },
+  laura,
+  organization,
+);
 
 const wall = [quotes.gail, quotes.michelle, quotes.ken, quotes.paul, quotes.indira, quotes.erica];
 const checkoutError = Astro.url.searchParams.get('error');
@@ -158,7 +188,7 @@ const faqs = [
   },
 ];
 ---
-<BaseLayout ogImage="https://thelife20.com/assets/og-program.jpg" title={title} description={description} canonicalUrl="https://thelife20.com/access-your-next-level" pixelEvent={pixelEvent}>
+<BaseLayout ogImage="https://thelife20.com/assets/og-program.jpg" title={title} description={description} canonicalUrl="https://thelife20.com/access-your-next-level" pixelEvent={pixelEvent} jsonLd={jsonLd}>
   <div class="page-hero ayn-hero-wide wrap">
     <div class="eyebrow dz-enter" style="--dz-enter-delay:0s">Access Your Next Level</div>
     <h1 class="dz-enter" style="--dz-enter-delay:0.08s">You built the success. Now let’s build the life around it.</h1>

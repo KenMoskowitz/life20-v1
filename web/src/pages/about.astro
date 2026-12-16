@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, laura, organization, SITE } from '../data/schema';
 import CtaBand from '../components/CtaBand.astro';
 import { getPage } from '../lib/sanity';
 import { proofPoints } from '../data/quotes';
@@ -18,10 +19,16 @@ const beliefs = [
   'High performers often know how to optimize a business better than they know how to design a life.',
 ];
 
+const jsonLd = graph(
+  { '@type': 'ProfilePage', '@id': `${SITE}/about`, url: `${SITE}/about`, name: title, mainEntity: { '@id': laura['@id'] } },
+  laura,
+  organization,
+);
+
 // Offer the free training as the second option until it has happened.
 const trainingIsUpcoming = new Date(training.endsAt).getTime() > Date.now();
 ---
-<BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/about">
+<BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/about" jsonLd={jsonLd}>
   <div class="page-hero wrap">
     <div class="eyebrow about-hero-eyebrow dz-enter" style="--dz-enter-delay:0s">Hey, it's Laura</div>
   </div>
