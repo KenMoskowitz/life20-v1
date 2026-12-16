@@ -16,6 +16,8 @@ const isPast = new Date(event.endsAt).getTime() < Date.now();
 
 const canonicalUrl = 'https://thelife20.com/blueprint';
 const title = `${event.title} | Free Live Training with Laura Kelly`;
+// "January 16", read from the event so the story paragraph never goes stale.
+const meetDay = new Date(event.startsAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: event.timeZone });
 const description =
   'A free 75-minute live training with Laura Kelly: how to break through to your next level, and what she learned NOT to do on the way to $170 million.';
 
@@ -70,7 +72,7 @@ const jsonLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonicalUrl },
 };
 ---
-<BaseLayout ogImage="https://thelife20.com/assets/og-webinar.jpg" title={title} description={description} canonicalUrl={canonicalUrl} jsonLd={isPast ? undefined : jsonLd} noindex={isPast} bare>
+<BaseLayout ogImage="https://thelife20.com/assets/og-webinar.jpg?v=2027-01-16" title={title} description={description} canonicalUrl={canonicalUrl} jsonLd={isPast ? undefined : jsonLd} noindex={isPast} bare>
   <section class="wb-hero">
     <div class="wb-hero-grid">
       <div class="wb-hero-copy">
@@ -153,7 +155,7 @@ const jsonLd = {
       <p class="body-copy">Holding it all together. Saying yes to everything. Doubting myself on the inside while it looked like I had it handled on the outside.</p>
       <p class="body-copy">What changed wasn’t that the pressure disappeared. I learned to lead from a calmer place, and to stop letting doubt decide what I do.</p>
       <p class="body-copy">Today, the home service companies Josh and I are involved in are on track for $170 million in revenue this year. Josh leads the businesses. I lead the people who lead them.</p>
-      <p class="body-copy">On December 3rd, I’ll share what I learned along the way, including the things I learned NOT to do, so we can all break through to a next level that feels as good as it looks.</p>
+      <p class="body-copy">On {meetDay}, I’ll share what I learned along the way, including the things I learned NOT to do, so we can all break through to a next level that feels as good as it looks.</p>
       <p class="bp-sign">Laura Kelly</p>
     </div>
   </section>
