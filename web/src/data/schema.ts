@@ -18,6 +18,13 @@ export const laura = {
   description:
     'Leadership and personal development coach who helps business owners and leaders build a life as successful as the business they have built.',
   worksFor: { '@id': ORG_ID },
+  // Laura's own profiles, so search engines know they are all the same person.
+  sameAs: [
+    'https://www.instagram.com/the.laura.kelly/',
+    'https://www.linkedin.com/in/lauramccarthykelly/',
+    'https://www.facebook.com/laurajoanmccarthy2019',
+    'https://www.youtube.com/@Life20WithLaura',
+  ],
   knowsAbout: [
     'Leadership development',
     'Personal development',
