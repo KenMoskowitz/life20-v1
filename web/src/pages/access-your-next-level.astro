@@ -20,7 +20,7 @@ const pixelEvent = joined
   ? { name: 'Purchase', params: { value: plan === 'installment' ? 850 : 1500, currency: 'USD', content_name: 'Access Your Next Level' } }
   : undefined;
 
-// The next group's dates live in src/data/enrollment.ts, shared with /join.
+// The next group's dates live in src/data/enrollment.ts.
 const nextStart = nextGroup.startLabel;
 const schedule = nextGroup.schedule;
 

@@ -12,6 +12,8 @@
     { "source": "/login", "destination": "https://portal.thelife20.com/portal", "permanent": false },
     { "source": "/advisory", "destination": "https://calendly.com/thelife_20/1-1-session-existing-clients", "permanent": false },
     { "source": "/advisory/", "destination": "https://calendly.com/thelife_20/1-1-session-existing-clients", "permanent": false },
+    { "source": "/join", "destination": "https://life-2-0.circle.so/join?invitation_token=fc5ec0d947f09f2358309171105a58d6d8070fb4-7c04fdb0-5de9-4472-a5bd-c837c1b9cfe0", "permanent": false },
+    { "source": "/join/", "destination": "https://life-2-0.circle.so/join?invitation_token=fc5ec0d947f09f2358309171105a58d6d8070fb4-7c04fdb0-5de9-4472-a5bd-c837c1b9cfe0", "permanent": false },
     { "source": "/board", "destination": "https://portal.thelife20.com/portal/board", "permanent": false },
     { "source": "/board/:path*", "destination": "https://portal.thelife20.com/portal/board", "permanent": false },
     { "source": "/forms/:path*", "destination": "https://laura-kelly.mykajabi.com/forms/:path*", "permanent": false }

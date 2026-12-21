@@ -1,6 +1,6 @@
-// The next Access Your Next Level group. Shared by /access-your-next-level
-// and /join so the dates can never disagree. Update all of this together
-// each time a new group opens.
+// The next Access Your Next Level group, used by /access-your-next-level.
+// Update all of this together each time a new group opens.
+// (/join now redirects to the free Circle community; see vercel.json.)
 
 export const nextGroup = {
   startLabel: 'Tuesday, January 12',
