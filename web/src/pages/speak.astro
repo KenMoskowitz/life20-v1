@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Laura's speaker page (thelife20.com/speak), for event organizers and
+// program committees. Goal: make Laura a no-brainer to book for paid
+// keynotes and high-leverage stages. A planner should answer, in under a
+// minute: Is she a fit? Can I watch her speak? What would she deliver?
+// Will she be easy to work with?
+//
+// Copy comes only from Laura's approved brief (Dec 21, 2026). Anything
+// marked LAURA TO SUPPLY is a placeholder: never fill it with invented
+// proof (no made-up quotes, logos, events, numbers or fees).
+// The page sends organizers to a speaking inquiry, never to a sales call.
+// Hidden from Google and the menu (NOINDEX_PATHS) until Laura approves it.
+// Rendered per request so it can read ?sent / ?error after the form posts.
+export const prerender = false;
+
+const sent = Astro.url.searchParams.get('sent') === '1';
+const error = Astro.url.searchParams.get('error');
+
+const title = 'Book Laura Kelly to Speak | Leadership, Culture and Fulfillment';
+const description =
+  'Laura Kelly is a co-owner of eight home service companies doing over $170M through Clover Holdings and a former Chief People Officer. Book her to speak on high-agency cultures and lives worth living.';
+
+const credibility = [
+  'Co-owner of eight home service companies doing over $170M through Clover Holdings',
+  'Former Chief People Officer, Clover Growth Partners',
+  'Psychology and human performance background, with leadership research inside Dell, Eli Lilly, Ornua and EMC',
+  'Founder, Life 2.0',
+];
+
+const talks = [
+  {
+    title: 'Success Is How an Ordinary Tuesday Feels',
+    format: 'Keynote, 45 to 50 minutes, plus Q+A',
+    audience: 'For owners, leaders and teams who have hit the goals and still feel something is missing.',
+    body: 'Most people work incredibly hard without ever deciding what they want life to feel like. Laura shares her own story of a life that looked perfect on paper, and a simple question that changes the conversation: What do you want an ordinary Tuesday to feel like?',
+    lead: 'Attendees leave knowing how to:',
+    outcomes: [
+      'Name the gap between how life looks and how it feels',
+      'Ask what they want an ordinary Tuesday to feel like',
+      'See that ambition and fulfillment can live together',
+      'Choose one practice to carry into the week ahead',
+    ],
+  },
+  {
+    title: 'Stop White-Knuckling Growth: How to Build High-Agency Cultures Without Losing Yourself',
+    format: '60-minute interactive breakout',
+    audience: 'For contractor owners, managers and people leaders growing fast.',
+    body: 'Growth is supposed to create more freedom. Instead, many owners end up carrying every hard decision while good people quietly burn out. Laura draws on her operator and people leadership experience in home services to show why the strain shows up right when a company starts succeeding.',
+    lead: 'Upon completion of this session, attendees will know how to:',
+    outcomes: [
+      'Recognize the habits that turn capable owners into bottlenecks',
+      'Distinguish real constraints from unexamined habits',
+      'Apply the Four A’s, Awareness, Alignment, Agency, Action, to hard conversations',
+      'Define one weekly leadership shift to test back at work',
+    ],
+  },
+  {
+    title: 'Leading From the Inside Out: Confidence, Self-Doubt and Agency for Women in Business and the Trades',
+    format: 'Interactive session or workshop, 45 to 75 minutes',
+    audience: 'For women in trades, women business owners and emerging leaders.',
+    body: 'Self-doubt rarely shows up on a schedule. Laura helps women see the stories that shrink their confidence under pressure, and build a kinder, steadier relationship with who they already are.',
+    lead: 'Attendees leave knowing how to:',
+    outcomes: [
+      'Recognize the stories that shrink confidence under pressure',
+      'Use awareness as the first step to change',
+      'Build agency in decisions, conversations and careers',
+      'Choose a next step that fits real life',
+    ],
+  },
+];
+
+const programText = (t: (typeof talks)[number]) =>
+  [t.title, t.format, t.audience, '', t.body, '', t.lead, ...t.outcomes.map((o) => `- ${o}`)].join('\n');
+
+const organizerPoints = [
+  { title: 'Educational, never promotional', body: 'Every session is educational and non-promotional. Laura does not sell from the stage.' },
+  { title: 'Formats', body: 'Keynote (45 to 50 minutes plus Q+A), 60-minute interactive breakout, workshop, panel, roundtable, or virtual session.' },
+  { title: 'Made for your room', body: 'Laura adapts each talk to your audience and is happy to co-present with a contractor or industry leader.' },
+  { title: 'Location and travel', body: 'Based in Phoenix, Arizona. Laura travels for events and can present virtually.' },
+  { title: 'Fees', body: 'Fees depend on format, location and travel. Share your budget range and we will tell you quickly what fits.' },
+];
+
+const kit = ['One-sheet PDF', 'Short bio (75 words) and 100-word bio', 'High-resolution headshots and stage photos', 'Ready-to-read introduction'];
+
+const SUPPLY = 'LAURA TO SUPPLY';
+---
+<BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/speak" bare>
+  <header class="sk-bar" slot="header">
+    <a class="sk-bar-mark" href="/">Life <em>2.0</em></a>
+    <nav class="sk-bar-links" id="sk-bar-menu" aria-label="Speaker page">
+      <a href="#reel">Reel</a>
+      <a href="#talks">Talks</a>
+      <a href="#about">About Laura</a>
+      <a href="#organizers">For organizers</a>
+    </nav>
+    <div class="sk-bar-right">
+      <a class="sk-bar-btn" href="#book">Book Laura to Speak</a>
+      <button class="sk-bar-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sk-bar-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="sk-hero wrap">
+    <div class="sk-hero-copy">
+      <div class="eyebrow dz-enter">Laura Kelly &middot; Speaker</div>
+      <h1 class="dz-enter" style="--dz-enter-delay:0.08s">Leadership that grows the business without costing the people who built it.</h1>
+      <p class="sk-lede dz-enter" style="--dz-enter-delay:0.16s">Laura Kelly is a co-owner of eight home service companies doing over $170M through Clover Holdings and a former Chief People Officer. She helps owners, leaders and teams build high-agency cultures, and lives worth living, through her Four A’s: Awareness, Alignment, Agency, Action.</p>
+      <div class="sk-cta dz-enter" style="--dz-enter-delay:0.24s">
+        <a class="btn-primary" href="#book">Book Laura to Speak &rarr;</a>
+        <a class="sk-ghost" href="#reel">Watch the Reel</a>
+      </div>
+    </div>
+    <div class="sk-ph sk-hero-photo dz-enter" style="--dz-enter-delay:0.12s">
+      <span>Photo: Laura mid-talk with the audience in frame</span><b>{SUPPLY}</b>
+    </div>
+  </section>
+
+  <section class="sk-cred">
+    <ul class="wrap">{credibility.map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="reel">
+    <div class="sk-head">
+      <div class="eyebrow">Watch Laura speak</div>
+      <h2>See how Laura holds a room.</h2>
+    </div>
+    <div class="sk-ph sk-video"><span>Speaker reel, 2 to 3 minutes, captioned</span><b>{SUPPLY}</b></div>
+    <p class="sk-more">Want to see more? Watch a longer segment of Laura live: <span class="sk-inline-ph">link, 8 to 15 minutes uninterrupted ({SUPPLY})</span></p>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="talks">
+    <div class="sk-head">
+      <div class="eyebrow">Signature talks</div>
+      <h2>What your audience will learn, and what they can do afterward.</h2>
+      <p class="body-copy">Each description is written so you can drop it straight into your program.</p>
+    </div>
+    <div class="sk-talks">
+      {talks.map((t) => (
+        <article class="sk-talk">
+          <p class="sk-format">{t.format}</p>
+          <h3>{t.title}</h3>
+          <p class="sk-aud">{t.audience}</p>
+          <p class="sk-body">{t.body}</p>
+          <p class="sk-lead">{t.lead}</p>
+          <ul>{t.outcomes.map((o) => <li>{o}</li>)}</ul>
+          <div class="sk-talk-actions">
+            <button class="sk-copy" type="button" data-copy={programText(t)}>Copy for your program</button>
+            <a href="#book" data-talk={t.title}>Ask about this talk &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="sk-head">
+      <div class="eyebrow">From organizers and hosts</div>
+      <h2>What it is like to work with Laura</h2>
+    </div>
+    <div class="sk-refs">
+      {[1, 2, 3].map(() => (
+        <div class="sk-ph sk-ref"><span>Organizer or host reference: quote, name, role and event</span><b>{SUPPLY}</b></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="about">
+    <div class="sk-about">
+      <img src="/assets/laura-collective.jpg" alt="Laura Kelly" loading="lazy" />
+      <div>
+        <div class="eyebrow">About Laura</div>
+        <h2>A fellow practitioner, not a perfected guru.</h2>
+        <p class="body-copy">Laura knows what it is like to build something impressive and still feel something is missing. She spent four years, in her words, asleep at the wheel of a life that looked perfect on paper. That gap is why she founded Life 2.0.</p>
+        <p class="body-copy">Before that, she led people as Chief People Officer at Clover Growth Partners, stepping out of the operating role in April 2026. Through Clover Holdings she is a co-owner of eight home service companies doing over $170M. Earlier in her career she studied psychology, graduated as Graduate of the Year, and researched leadership inside large multinationals in Ireland. When she first moved to the United States, she built Business World Expo business growth events alongside Google and Bill Walsh from Power Team International.</p>
+        <p class="body-copy">Laura is not a perfected guru. She calls herself a fellow practitioner, and she brings that honesty, and a bit of Irish humor, to every room.</p>
+      </div>
+    </div>
+    <div class="sk-shortbio">
+      <div class="sk-shortbio-head">
+        <h3>Short bio for your program (about 75 words)</h3>
+        <button class="sk-copy" type="button" data-copy-from="short-bio">Copy bio</button>
+      </div>
+      <p id="short-bio">Laura Kelly is the Irish founder of Life 2.0, based in Phoenix, Arizona. She is a co-owner of eight home service companies doing over $170M through Clover Holdings and the former Chief People Officer at Clover Growth Partners. With a background in psychology and human performance, and leadership research inside organizations including Dell, Eli Lilly, Ornua and EMC, she helps owners and leaders build high-agency cultures and lives that feel as good as they look.</p>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="organizers">
+    <div class="sk-head">
+      <div class="eyebrow">For event organizers</div>
+      <h2>Easy to work with, from first email to final Q+A.</h2>
+    </div>
+    <div class="sk-org">
+      {organizerPoints.map((p) => (
+        <div class="sk-org-item"><h3>{p.title}</h3><p>{p.body}</p></div>
+      ))}
+    </div>
+    <div class="sk-kit">
+      <div>
+        <h3>Speaker kit</h3>
+        <p>Everything you need to forward to your team or committee.</p>
+      </div>
+      <ul>{kit.map((k) => <li><span>{k}</span><b>{SUPPLY}</b></li>)}</ul>
+    </div>
+  </section>
+
+  {/* No reveal animation: anchor target, must be visible the instant it's jumped to. */}
+  <section class="section wrap wb-section-tight" id="book">
+    <div class="sk-book">
+      <div class="sk-book-copy">
+        <div class="eyebrow">Book Laura to Speak</div>
+        <h2>Tell us a little about your event and we will reply quickly.</h2>
+        <p class="body-copy">Share your date and budget range, and we will let you know what fits.</p>
+        <p class="sk-contact">Prefer email? <span class="sk-inline-ph">speaking contact email ({SUPPLY})</span></p>
+      </div>
+      <div>
+        {sent && <p class="sk-msg sk-ok">Thank you. Your inquiry is in, and we will reply quickly.</p>}
+        {error && <p class="sk-msg sk-err">Please add your name, email, organization and event, and event date, then send it again.</p>}
+        <form class="form-panel sk-form" action="/api/speaking-inquiry" method="post">
+          <div class="sk-row">
+            <div class="form-field"><label for="sk-name">Name</label><input id="sk-name" name="name" type="text" autocomplete="name" required /></div>
+            <div class="form-field"><label for="sk-email">Email</label><input id="sk-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="form-field"><label for="sk-org">Organization and event</label><input id="sk-org" name="orgEvent" type="text" autocomplete="organization" required /></div>
+          <div class="sk-row">
+            <div class="form-field"><label for="sk-date">Event date</label><input id="sk-date" name="eventDate" type="text" placeholder="A date, or a month if not set yet" required /></div>
+            <div class="form-field"><label for="sk-loc">Location or virtual</label><input id="sk-loc" name="location" type="text" /></div>
+          </div>
+          <div class="form-field"><label for="sk-aud">Audience and approximate size</label><input id="sk-aud" name="audience" type="text" placeholder="Who will be in the room, and about how many" /></div>
+          <div class="sk-row">
+            <div class="form-field"><label for="sk-format">Session format and length</label>
+              <select id="sk-format" name="format">
+                <option value="">Choose one</option>
+                <option>Keynote, 45 to 50 minutes plus Q+A</option>
+                <option>60-minute interactive breakout</option>
+                <option>Workshop</option>
+                <option>Panel or roundtable</option>
+                <option>Virtual session</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="sk-budget">Budget range</label><input id="sk-budget" name="budget" type="text" placeholder="A range is perfect" /></div>
+          </div>
+          <div class="form-field"><label for="sk-notes">Anything else we should know</label><textarea id="sk-notes" name="notes" rows="4"></textarea></div>
+          <div class="sk-hp" aria-hidden="true"><label for="sk-web">Website</label><input id="sk-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn-primary" type="submit" style="width:100%; justify-content:center;">Send inquiry &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sk-bar { position: sticky; top: 0; z-index: 50; height: 60px; padding: 0 clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(251, 247, 239, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .sk-bar-mark { font: 600 22px/1 var(--serif); color: var(--forest); white-space: nowrap; }
+  .sk-bar-mark em { color: var(--gold); font-style: italic; }
+  .sk-bar-links { display: flex; gap: 28px; margin-left: auto; }
+  .sk-bar-links a { font: 500 15px/1 var(--sans); color: var(--forest); }
+  .sk-bar-links a:hover { color: var(--gold); }
+  .sk-bar-right { display: flex; align-items: center; gap: 8px; }
+  .sk-bar-btn { font: 600 13px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--white); background: var(--forest); padding: 12px 18px; border-radius: 30px; white-space: nowrap; }
+  .sk-bar-btn:hover { background: var(--forest-deep); }
+  .sk-bar-toggle { display: none; width: 40px; height: 40px; padding: 10px 9px; border: 0; background: none; cursor: pointer; flex-direction: column; justify-content: space-between; }
+  .sk-bar-toggle span { display: block; height: 2px; background: var(--forest); border-radius: 2px; }
+  @media (max-width: 860px) {
+    .sk-bar { gap: 12px; }
+    .sk-bar-toggle { display: flex; }
+    .sk-bar-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(29, 46, 34, 0.08); }
+    .sk-bar-links.is-open { display: flex; }
+    .sk-bar-links a { padding: 18px clamp(16px, 4vw, 48px); font-size: 17px; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 380px) { .sk-bar-btn { padding: 11px 11px; font-size: 11px; } }
+  #reel, #talks, #about, #organizers, #book { scroll-margin-top: 72px; }
+
+  .sk-ph { display: grid; place-content: center; gap: 8px; text-align: center; padding: 20px; border: 1.5px dashed var(--gold); border-radius: 20px; background: rgba(199, 154, 86, 0.07); font: 500 15px/1.5 var(--sans); color: var(--forest); }
+  .sk-ph b { font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--gold); }
+  .sk-book > *, .sk-hero > *, .sk-about > * { min-width: 0; }
+  .sk-inline-ph { overflow-wrap: anywhere; padding: 2px 8px; border: 1px dashed var(--gold); border-radius: 8px; font: 500 14px/1.6 var(--mono); color: var(--gold); }
+
+  .sk-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(28px, 4vw, 48px); }
+  @media (max-width: 860px) { .sk-hero { grid-template-columns: 1fr; } }
+  .sk-hero h1 { margin-top: 16px; font: 500 clamp(34px, 4.6vw, 56px)/1.1 var(--serif); color: var(--forest); }
+  .sk-lede { margin-top: 20px; max-width: 600px; font: 400 19px/1.65 var(--sans); color: var(--ink-soft); }
+  .sk-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .sk-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--forest); border-radius: 40px; font: 600 15px/1 var(--sans); color: var(--forest); }
+  .sk-ghost:hover { background: var(--forest); color: var(--white); }
+  .sk-hero-photo { aspect-ratio: 4 / 5; border-radius: 28px; }
+
+  .sk-cred { background: var(--forest); color: var(--paper); }
+  .sk-cred ul { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  @media (max-width: 960px) { .sk-cred ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .sk-cred ul { grid-template-columns: 1fr; gap: 12px; } }
+  .sk-cred li { font: 500 15px/1.5 var(--sans); padding-left: 14px; border-left: 2px solid var(--gold); }
+
+  .sk-head { max-width: 760px; }
+  .sk-head h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.22 var(--serif); color: var(--forest); }
+  .sk-head .body-copy { margin-top: 12px; }
+  .sk-video { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: 24px; font-size: 17px; }
+  .sk-more { margin-top: 16px; font: 400 16px/1.7 var(--sans); color: var(--ink-soft); }
+
+  .sk-talks { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 1060px) { .sk-talks { grid-template-columns: 1fr; } }
+  .sk-talk { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; }
+  .sk-format { font: 600 13px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--gold); }
+  .sk-talk h3 { margin-top: 12px; font: 500 24px/1.25 var(--serif); color: var(--forest); }
+  .sk-aud { margin-top: 12px; font: 600 15px/1.5 var(--sans); color: var(--forest); }
+  .sk-body { margin-top: 10px; font: 400 16px/1.6 var(--sans); color: var(--ink-soft); }
+  .sk-lead { margin-top: 18px; font: 600 15px/1.5 var(--sans); color: var(--ink); }
+  .sk-talk ul { margin: 8px 0 0; padding-left: 18px; }
+  .sk-talk li { margin-top: 6px; font: 400 16px/1.55 var(--sans); color: var(--ink-soft); }
+  .sk-talk-actions { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sk-talk-actions a { font: 600 15px/1.4 var(--sans); color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+  .sk-copy { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 30px; background: var(--paper); font: 600 14px/1 var(--sans); color: var(--forest); cursor: pointer; }
+  .sk-copy:hover { border-color: var(--forest); }
+
+  .sk-refs { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 860px) { .sk-refs { grid-template-columns: 1fr; } }
+  .sk-ref { min-height: 160px; }
+
+  .sk-about { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 860px) { .sk-about { grid-template-columns: 1fr; } }
+  .sk-about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+  .sk-about h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.22 var(--serif); color: var(--forest); }
+  .sk-about .body-copy { margin-top: 16px; }
+  .sk-shortbio { margin-top: 32px; padding: 26px 28px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; }
+  .sk-shortbio-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sk-shortbio h3 { font: 500 20px/1.3 var(--serif); color: var(--forest); }
+  .sk-shortbio p { margin-top: 12px; font: 400 16px/1.65 var(--sans); color: var(--ink-soft); }
+
+  .sk-org { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .sk-org-item { border-top: 2px solid var(--gold); padding-top: 14px; }
+  .sk-org-item h3 { font: 500 20px/1.3 var(--serif); color: var(--forest); }
+  .sk-org-item p { margin-top: 8px; font: 400 16px/1.6 var(--sans); color: var(--ink-soft); }
+  .sk-kit { margin-top: 32px; padding: 28px; border-radius: 24px; background: var(--forest); color: var(--paper); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px; align-items: center; }
+  @media (max-width: 760px) { .sk-kit { grid-template-columns: 1fr; } }
+  .sk-kit h3 { font: 500 26px/1.2 var(--serif); }
+  .sk-kit p { margin-top: 8px; font: 400 16px/1.6 var(--sans); opacity: .9; }
+  .sk-kit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sk-kit li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; border: 1px dashed #E2BE84; border-radius: 12px; font: 500 15px/1.4 var(--sans); }
+  .sk-kit li b { font: 600 11px/1.4 var(--mono); letter-spacing: .06em; color: #E2BE84; }
+
+  .sk-book { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 860px) { .sk-book { grid-template-columns: 1fr; } }
+  .sk-book-copy h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.22 var(--serif); color: var(--forest); }
+  .sk-book-copy .body-copy { margin-top: 14px; }
+  .sk-contact { margin-top: 18px; font: 400 16px/1.7 var(--sans); color: var(--ink-soft); }
+  .sk-form { margin: 0; max-width: none; }
+  .sk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  @media (max-width: 600px) { .sk-row { grid-template-columns: 1fr; } }
+  .sk-form select { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font: 400 16px/1.4 var(--sans); color: var(--ink); }
+  .sk-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sk-msg { margin-bottom: 18px; font: 600 16px/1.5 var(--sans); }
+  .sk-ok { color: var(--forest); }
+  .sk-err { color: #B5533C; }
+</style>
+
+<script is:inline>
+  (function () {
+    // Mobile menu for the slim header.
+    var t = document.querySelector('.sk-bar-toggle');
+    var m = document.getElementById('sk-bar-menu');
+    if (t && m) {
+      var setOpen = function (open) {
+        m.classList.toggle('is-open', open);
+        t.setAttribute('aria-expanded', String(open));
+        t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      t.addEventListener('click', function () { setOpen(!m.classList.contains('is-open')); });
+      m.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    }
+
+    // "Copy for your program" and "Copy bio" buttons.
+    document.querySelectorAll('.sk-copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var from = b.getAttribute('data-copy-from');
+        var text = from ? document.getElementById(from).textContent : b.getAttribute('data-copy');
+        var label = b.textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = 'Copied';
+        }, function () {
+          b.textContent = 'Select and copy the text above';
+        });
+        setTimeout(function () { b.textContent = label; }, 2200);
+        if (window.l20track) window.l20track('speaker_copy', { content_name: from ? 'Short bio' : 'Talk description' });
+      });
+    });
+
+    // "Ask about this talk" fills in the format notes for the organizer.
+    document.querySelectorAll('[data-talk]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var notes = document.getElementById('sk-notes');
+        if (notes && !notes.value) notes.value = 'Interested in: ' + a.getAttribute('data-talk');
+      });
+    });
+
+    var form = document.querySelector('.sk-form');
+    if (form) form.addEventListener('submit', function () {
+      if (window.l20track) window.l20track('speaking_inquiry', { content_name: 'Speaker page' });
+      if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Speaking inquiry' });
+    });
+  })();
+</script>
