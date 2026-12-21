@@ -8,6 +8,15 @@ export const PERSON_ID = `${SITE}/#laura-kelly`;
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 
+// Laura's own profiles. The footer icons and the search labels both read
+// from here, so a changed handle only needs updating once.
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/the.laura.kelly/',
+  linkedin: 'https://www.linkedin.com/in/lauramccarthykelly/',
+  facebook: 'https://www.facebook.com/laurajoanmccarthy2019',
+  youtube: 'https://www.youtube.com/@Life20WithLaura',
+};
+
 export const laura = {
   '@type': 'Person',
   '@id': PERSON_ID,
@@ -18,13 +27,8 @@ export const laura = {
   description:
     'Leadership and personal development coach who helps business owners and leaders build a life as successful as the business they have built.',
   worksFor: { '@id': ORG_ID },
-  // Laura's own profiles, so search engines know they are all the same person.
-  sameAs: [
-    'https://www.instagram.com/the.laura.kelly/',
-    'https://www.linkedin.com/in/lauramccarthykelly/',
-    'https://www.facebook.com/laurajoanmccarthy2019',
-    'https://www.youtube.com/@Life20WithLaura',
-  ],
+  // So search engines know these profiles are all the same person.
+  sameAs: Object.values(SOCIAL),
   knowsAbout: [
     'Leadership development',
     'Personal development',
