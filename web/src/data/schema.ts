@@ -47,7 +47,7 @@ export const organization = {
   legalName: 'Life 2.0 Ventures LLC',
   url: SITE,
   founder: { '@id': PERSON_ID },
-  slogan: 'Build the life that feels as good as it looks.',
+  slogan: 'Build a life where achievement and fulfillment are both possible.',
 };
 
 export const website = {
