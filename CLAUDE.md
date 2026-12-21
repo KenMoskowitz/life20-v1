@@ -34,7 +34,8 @@ Direction set Dec 2026: Laura wants to be known for helping people name a tangib
 - End soft: encouragement or comfort, never a challenge.
 - No em dashes. No "not X, not Y, but Z". No AI tells (delve, crucial, pivotal, robust, seamless, landscape, tapestry, "Here's the thing", "Hope this helps").
 - Ask Laura before using any personal or family story on the site.
-- The $170M line is worded as "the home service companies Josh and I are involved in". Josh leads the businesses; Laura leads the people who lead them.
+- Approved positioning (Dec 21, 2026 speaker brief): "co-owner of eight home service companies doing over $170M through Clover Holdings" and "former Chief People Officer at Clover Growth Partners" (stepped out of the operating role April 2026). Never mention an ownership percentage. Older pages still say "the home service companies Josh and I are involved in" and "on track"; ask Laura before changing those.
+- Laura's Four A's, always in this order: Awareness, Alignment, Agency, Action.
 - When she shares something personal that would make good site content, flag it.
 
 ## The 9 Variables (cite accurately, never approximate)
@@ -47,6 +48,7 @@ Purpose & Meaning (Ryff, 1989) · Relationships (Harvard Study of Adult Developm
 - Group start date, schedule, bonus deadline, enrollment close: `src/data/enrollment.ts` (shared by `/access-your-next-level` and `/join`, so update together)
 - Testimonials and quotes: `src/data/testimonials.ts`, `src/data/quotes.ts`
 - Hidden tools (noindex): `/wheel`, `/confidence`, `/subscribe`; list in `NOINDEX_PATHS` in `astro.config.mjs`
+- Speaker page: `/speak` (draft, noindex, off the menu until Laura approves). Copy comes only from her approved brief; gaps stay marked LAURA TO SUPPLY. Inquiries post to `/api/speaking-inquiry` and email the team.
 - Team alert emails: sent through Resend (`notifyTeam`)
 
 ## Connected services (env var names only, values live in Vercel)
