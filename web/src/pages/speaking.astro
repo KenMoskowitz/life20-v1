@@ -1,0 +1,315 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { proofPoints } from '../data/quotes';
+
+// Laura's speaking page (thelife20.com/speaking). Built around the three
+// questions an event planner needs answered:
+//   1. Can she hold a room?   -> video + where she has spoken
+//   2. Is the talk a fit?     -> signature talks with outcomes
+//   3. Can I book her?        -> speaker kit + a quick date check
+// Hidden from Google and the menu (NOINDEX_PATHS) until the DRAFT pieces
+// are filled in: video, logos, audience quotes and the speaker kit.
+// The hero photo is a portrait for now; swap in a stage photo when there is one.
+// Rendered per request so it can read ?sent / ?error after the form posts.
+export const prerender = false;
+
+const sent = Astro.url.searchParams.get('sent') === '1';
+const error = Astro.url.searchParams.get('error');
+
+const title = 'Book Laura Kelly to Speak | Keynote Speaker on Leadership and Fulfillment';
+const description =
+  'Book Laura Kelly, psychology-trained keynote speaker, for talks that help high achievers and leaders perform well and live well. Check a date for your event.';
+
+const talks = [
+  {
+    title: 'Success as a Practice of Living',
+    promise: 'How driven people keep big goals without the constant pressure.',
+    learn: [
+      'Why “closing the gap” can keep high achievers feeling behind, even when they are winning',
+      'How being kinder to ourselves after a setback helps us try harder, not less (Breines & Chen, 2012)',
+      'How to treat the hard parts of a goal as practice, not proof that something is wrong',
+    ],
+    after: 'Go after their next goal with more energy and less stress, starting the same day.',
+    formats: 'Keynote · Workshop · Virtual',
+  },
+  {
+    title: 'The 9 Variables of a Life Well Lived',
+    promise: 'The research on what really makes a good life, and where high achievers fall short.',
+    learn: [
+      'The 9 Variables behind a flourishing life, each grounded in published research',
+      'A quick self-score, done live in the room',
+      'Why the lowest score is the best place to start',
+    ],
+    after: 'Name the one area of life that would make the biggest difference, and take a first step.',
+    formats: 'Keynote · Workshop · Virtual',
+  },
+  {
+    title: 'Leading From State',
+    promise: 'Why a leader’s inner state shapes the team’s results.',
+    learn: [
+      'How stress narrows our thinking and the choices we see',
+      'Simple ways to reset in the moment, before a hard conversation or decision',
+      'How calm, steady leaders build trust faster',
+    ],
+    after: 'Lead the next tough moment from a calmer, clearer place.',
+    formats: 'Keynote · Leadership offsite · Workshop',
+  },
+];
+
+const audiences = [
+  'Leadership teams and offsites',
+  'Entrepreneur and business-owner events',
+  'Trade and industry associations',
+  'Women’s leadership events',
+  'Company conferences and kickoffs',
+];
+
+const steps = [
+  { title: 'Tell us about your event', body: 'Share the date, the audience and what you hope they walk away with.' },
+  { title: 'We talk through your goals', body: 'A short call so Laura understands your people and your theme.' },
+  { title: 'Laura shapes the talk for your room', body: 'Every talk is tailored, so your audience feels it was made for them.' },
+];
+
+const PLACEHOLDER_LOGOS = 5;
+const PLACEHOLDER_QUOTES = 3;
+---
+<BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/speaking">
+  <section class="sp-hero wrap">
+    <div class="sp-hero-copy">
+      <div class="eyebrow dz-enter">Keynote speaker &middot; Leadership &amp; fulfillment</div>
+      <h1 class="dz-enter" style="--dz-enter-delay:0.08s">Talks that help high achievers enjoy the success they’ve built.</h1>
+      <p class="sp-lede dz-enter" style="--dz-enter-delay:0.16s">Laura Kelly blends psychology research with real-world business to help leaders and teams perform well and live well. Audiences leave clearer, calmer and ready to act.</p>
+      <div class="sp-cta dz-enter" style="--dz-enter-delay:0.24s">
+        <a class="btn-primary" href="#book">Check a date &rarr;</a>
+        <a class="sp-link" href="#watch">Watch Laura speak</a>
+      </div>
+    </div>
+    <img class="sp-hero-img dz-enter" style="--dz-enter-delay:0.12s" src="/assets/laura-collective.jpg" alt="Laura Kelly" />
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <p class="sp-strip-label">Laura has spoken for</p>
+    <div class="sp-logos">
+      {Array.from({ length: PLACEHOLDER_LOGOS }).map(() => <div class="sp-draft sp-logo">DRAFT: logo</div>)}
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="watch">
+    <div class="sp-head dz-reveal">
+      <div class="eyebrow">Can she hold a room?</div>
+      <h2>See Laura with a real audience.</h2>
+    </div>
+    <div class="sp-draft sp-video">DRAFT: 60 to 90 second speaking reel goes here</div>
+  </section>
+
+  <section class="section wrap wb-section-tight" id="talks">
+    <div class="sp-head dz-reveal">
+      <div class="eyebrow">Is the talk a fit?</div>
+      <h2>Signature talks</h2>
+      <p class="body-copy">Each one is tailored to your audience, your theme and your time slot.</p>
+    </div>
+    <div class="sp-talks">
+      {talks.map((t, i) => (
+        <article class="sp-talk dz-reveal" style={`--dz-delay:${Math.min(i * 0.12, 0.4)}s`}>
+          <h3>{t.title}</h3>
+          <p class="sp-promise">{t.promise}</p>
+          <p class="sp-label">Your audience will learn</p>
+          <ul>{t.learn.map((l) => <li>{l}</li>)}</ul>
+          <p class="sp-label">Afterward, they can</p>
+          <p class="sp-after">{t.after}</p>
+          <p class="sp-formats">{t.formats}</p>
+        </article>
+      ))}
+    </div>
+    <div class="sp-audiences dz-reveal">
+      <p class="sp-label">Built for</p>
+      <div class="sp-chips">{audiences.map((a) => <span>{a}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="sp-why dz-reveal">
+      <img src="/assets/laura-podcast.jpg" alt="Laura Kelly" loading="lazy" />
+      <div>
+        <div class="eyebrow">Why planners book Laura</div>
+        <h2>Founded in science. Proven in the real world.</h2>
+        <p class="body-copy">Laura studied psychology, graduated as Graduate of the Year, and wrote an award-winning thesis on emotional intelligence, mental toughness and happiness at work. She went on to conduct research inside organizations including Dell, Eli Lilly, Ornua and EMC.</p>
+        <p class="body-copy">Today she is the founder of Life 2.0 and co-owner of Clover Growth Partners, where she leads the people who lead fast-growing companies. Her talks are warm, honest and practical. People leave feeling understood, not lectured.</p>
+      </div>
+    </div>
+    <div class="sp-stats">
+      {proofPoints.map((p) => (
+        <div class="sp-stat dz-reveal">
+          <div class="sp-stat-figure">{p.figure}</div>
+          <p>{p.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="sp-head dz-reveal">
+      <div class="eyebrow">What audiences say</div>
+      <h2>In their words</h2>
+    </div>
+    <div class="sp-quotes">
+      {Array.from({ length: PLACEHOLDER_QUOTES }).map(() => (
+        <div class="sp-draft sp-quote">DRAFT: a quote from an event planner or audience member, with their name, role and event</div>
+      ))}
+    </div>
+  </section>
+
+  {/* No dz-reveal: anchor target, must be visible the instant it's jumped to. */}
+  <section class="section wrap wb-section-tight" id="book">
+    <div class="sp-head">
+      <div class="eyebrow">Can I book her?</div>
+      <h2>Check a date for your event</h2>
+      <p class="body-copy">Tell us a little about your event and we’ll be in touch within two business days.</p>
+    </div>
+
+    <ol class="sp-steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="stage-num">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{s.title}</h3><p>{s.body}</p></div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="sp-book">
+      <aside class="sp-kit">
+        <h3>Speaker kit</h3>
+        <p>Bio, headshots and talk descriptions in one page, ready to forward to your team.</p>
+        <span class="sp-draft sp-kit-btn">DRAFT: Download the speaker kit (PDF)</span>
+      </aside>
+
+      <div>
+        {sent && <p class="sp-msg sp-ok">Thank you. Your inquiry is in, and we’ll be in touch within two business days.</p>}
+        {error && <p class="sp-msg sp-err">Please add your name, email, organization and event date, then send it again.</p>}
+        <form class="form-panel sp-form" action="/api/speaking-inquiry" method="post">
+          <div class="sp-row">
+            <div class="form-field"><label for="sp-name">Your name</label><input id="sp-name" name="name" type="text" autocomplete="name" required /></div>
+            <div class="form-field"><label for="sp-email">Email</label><input id="sp-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="sp-row">
+            <div class="form-field"><label for="sp-org">Organization</label><input id="sp-org" name="organization" type="text" autocomplete="organization" required /></div>
+            <div class="form-field"><label for="sp-date">Event date</label><input id="sp-date" name="eventDate" type="text" placeholder="e.g. March 12, 2027 or spring 2027" required /></div>
+          </div>
+          <div class="sp-row">
+            <div class="form-field"><label for="sp-loc">Location</label><input id="sp-loc" name="location" type="text" placeholder="City, or virtual" /></div>
+            <div class="form-field"><label for="sp-size">Audience size</label>
+              <select id="sp-size" name="audienceSize">
+                <option value="">Choose one</option>
+                <option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>500 to 1,000</option><option>1,000+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field"><label for="sp-aud">Who is in the audience?</label><input id="sp-aud" name="audience" type="text" placeholder="e.g. business owners, a leadership team, association members" /></div>
+          <div class="sp-row">
+            <div class="form-field"><label for="sp-talk">Talk of interest</label>
+              <select id="sp-talk" name="talk">
+                <option value="">Not sure yet</option>
+                {talks.map((t) => <option>{t.title}</option>)}
+                <option>Something custom</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="sp-budget">Speaker budget</label>
+              <select id="sp-budget" name="budget">
+                <option value="">Choose one</option>
+                <option>Under $5,000</option><option>$5,000 to $10,000</option><option>$10,000 to $20,000</option><option>$20,000+</option><option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field"><label for="sp-notes">Anything else we should know?</label><textarea id="sp-notes" name="notes" rows="4"></textarea></div>
+          <div class="sp-hp" aria-hidden="true"><label for="sp-web">Website</label><input id="sp-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn-primary" type="submit" style="width:100%; justify-content:center;">Check availability &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sp-close dz-reveal">
+      <h2>Every audience deserves to leave a little lighter and a lot clearer.</h2>
+      <p class="body-copy">We’d love to help yours.</p>
+      <a class="btn-primary" href="#book">Check a date &rarr;</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-top: clamp(32px, 6vw, 72px); padding-bottom: 24px; }
+  @media (max-width: 860px) { .sp-hero { grid-template-columns: 1fr; } }
+  .sp-hero h1 { margin-top: 18px; font: 500 clamp(36px, 5vw, 58px)/1.1 var(--serif); color: var(--forest); }
+  .sp-lede { margin-top: 20px; max-width: 580px; font: 400 20px/1.65 var(--sans); color: var(--ink-soft); }
+  .sp-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+  .sp-link { font: 600 16px/1 var(--sans); color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+  .sp-hero-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; }
+
+  .sp-draft { display: grid; place-items: center; text-align: center; padding: 16px; border: 1px dashed var(--gold); border-radius: 16px; font: 500 14px/1.5 var(--mono); color: var(--gold); background: rgba(199, 154, 86, 0.06); }
+
+  .sp-strip-label { text-align: center; font: 500 15px/1.4 var(--sans); color: var(--ink-soft); }
+  .sp-logos { margin-top: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .sp-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sp-logo { height: 72px; }
+
+  .sp-head { max-width: 720px; }
+  .sp-head h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.25 var(--serif); color: var(--forest); }
+  .sp-head .body-copy { margin-top: 12px; }
+  .sp-video { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: 24px; font-size: 16px; }
+
+  .sp-talks { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 960px) { .sp-talks { grid-template-columns: 1fr; } }
+  .sp-talk { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; }
+  .sp-talk h3 { font: 500 25px/1.25 var(--serif); color: var(--forest); }
+  .sp-promise { margin-top: 10px; font: 400 17px/1.55 var(--sans); color: var(--ink); }
+  .sp-label { margin-top: 20px; font: 600 13px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+  .sp-talk ul { margin: 10px 0 0; padding-left: 18px; }
+  .sp-talk li { margin-top: 8px; font: 400 16px/1.55 var(--sans); color: var(--ink-soft); }
+  .sp-after { margin-top: 8px; font: 500 16px/1.55 var(--sans); color: var(--forest); }
+  .sp-formats { margin-top: auto; padding-top: 22px; font: 400 14px/1.4 var(--sans); color: var(--ink-soft); }
+
+  .sp-audiences { margin-top: 30px; }
+  .sp-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sp-chips span { padding: 10px 16px; border-radius: 30px; background: var(--white); border: 1px solid var(--line); font: 500 15px/1.3 var(--sans); color: var(--forest); }
+
+  .sp-why { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  @media (max-width: 860px) { .sp-why { grid-template-columns: 1fr; } }
+  .sp-why img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+  .sp-why h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.25 var(--serif); color: var(--forest); }
+  .sp-why .body-copy { margin-top: 16px; }
+  .sp-stats { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .sp-stat { border-top: 2px solid var(--gold); padding-top: 16px; }
+  .sp-stat-figure { font: 500 40px/1 var(--serif); color: var(--forest); }
+  .sp-stat p { margin-top: 10px; font: 400 16px/1.55 var(--sans); color: var(--ink-soft); }
+
+  .sp-quotes { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 860px) { .sp-quotes { grid-template-columns: 1fr; } }
+  .sp-quote { min-height: 150px; }
+
+  #book { scroll-margin-top: 24px; }
+  .sp-steps { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 860px) { .sp-steps { grid-template-columns: 1fr; } }
+  .sp-steps li { display: flex; gap: 14px; }
+  .sp-steps h3 { font: 500 20px/1.3 var(--serif); color: var(--forest); }
+  .sp-steps p { margin-top: 6px; font: 400 16px/1.55 var(--sans); color: var(--ink-soft); }
+
+  .sp-book { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .sp-book { grid-template-columns: 1fr; } }
+  .sp-kit { background: var(--forest); color: var(--paper); border-radius: 24px; padding: 30px; }
+  .sp-kit h3 { font: 500 26px/1.2 var(--serif); }
+  .sp-kit p { margin-top: 10px; font: 400 16px/1.6 var(--sans); opacity: .9; }
+  .sp-kit-btn { margin-top: 20px; color: #E2BE84; border-color: #E2BE84; background: transparent; }
+  .sp-form { margin: 0; max-width: none; }
+  .sp-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  @media (max-width: 600px) { .sp-row { grid-template-columns: 1fr; } }
+  .sp-form select { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font: 400 16px/1.4 var(--sans); color: var(--ink); }
+  .sp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sp-msg { margin-bottom: 18px; font: 600 16px/1.5 var(--sans); }
+  .sp-ok { color: var(--forest); }
+  .sp-err { color: #B5533C; }
+
+  .sp-close { max-width: 720px; margin: 0 auto; text-align: center; }
+  .sp-close h2 { font: 500 clamp(30px, 3.6vw, 44px)/1.2 var(--serif); color: var(--forest); }
+  .sp-close .body-copy { margin: 14px auto 28px; }
+</style>
