@@ -6,6 +6,7 @@ const { currentPath = '' } = Astro.props as Props;
 
 const links = [
   { label: 'About', href: '/about' },
+  { label: 'Community', href: '/community', badge: 'Free' },
   { label: 'Next Level', href: '/access-your-next-level' },
   { label: 'Private Advisory', href: '/private-advisory' },
   { label: 'Testimonials', href: '/working-with-laura' },
@@ -29,13 +30,18 @@ const links = [
 
   <div class="nav-links" id="site-menu">
     {links.map((link) => (
-      <a class={`nav-link dz-underline ${currentPath === link.href ? 'active' : ''}`} href={link.href}>{link.label}</a>
+      <a class={`nav-link dz-underline ${currentPath === link.href ? 'active' : ''}`} href={link.href}>{link.label}{link.badge && <span class="nav-badge">{link.badge}</span>}</a>
     ))}
     <a class="nav-cta nav-cta--ghost" href="https://portal.thelife20.com/portal">Client Login</a>
     <a class="nav-cta" href="/clarity">Book a call</a>
   </div>
 </nav>
 <div class="nav-backdrop" hidden></div>
+
+<style>
+  .nav-mark { white-space: nowrap; flex-shrink: 0; }
+  .nav-badge { display: inline-block; margin-left: 6px; padding: 3px 7px; border-radius: 20px; background: var(--gold); color: var(--white); font: 600 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; }
+</style>
 
 <script is:inline>
   (function () {
@@ -64,7 +70,7 @@ const links = [
     });
     // Leaving the drawer breakpoint while open would otherwise strand the
     // scroll lock. Keep this width in sync with the media query in global.css.
-    window.matchMedia('(min-width: 1441px)').addEventListener('change', function (e) {
+    window.matchMedia('(min-width: 1561px)').addEventListener('change', function (e) {
       if (e.matches) setOpen(false);
     });
   })();
