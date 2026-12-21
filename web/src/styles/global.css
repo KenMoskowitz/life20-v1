@@ -53,7 +53,7 @@ h1, h2, h3, p { margin: 0; }
    this breakpoint the row physically cannot fit, so the menu becomes a
    drawer rather than overflowing or wrapping into a 300px-tall block.
    Keep this breakpoint in sync with the matchMedia query in Nav.astro. */
-@media (max-width: 1440px) {
+@media (max-width: 1560px) {
   .nav-toggle { display: flex; }
   .nav-links {
     position: fixed; top: 0; right: 0; bottom: 0;
