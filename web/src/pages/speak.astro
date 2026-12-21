@@ -113,9 +113,7 @@ const SUPPLY = 'LAURA TO SUPPLY';
         <a class="sk-ghost" href="#reel">Watch the Reel</a>
       </div>
     </div>
-    <div class="sk-ph sk-hero-photo dz-enter" style="--dz-enter-delay:0.12s">
-      <span>Photo: Laura mid-talk with the audience in frame</span><b>{SUPPLY}</b>
-    </div>
+    <img class="sk-hero-photo dz-enter" style="--dz-enter-delay:0.12s" src="/assets/laura-speaking-circle.jpg" alt="Laura Kelly speaking with business owners in a small-group session" width="960" height="1200" />
   </section>
 
   <section class="sk-cred">
@@ -127,7 +125,7 @@ const SUPPLY = 'LAURA TO SUPPLY';
       <div class="eyebrow">Watch Laura speak</div>
       <h2>See how Laura holds a room.</h2>
     </div>
-    <div class="sk-ph sk-video"><span>Speaker reel, 2 to 3 minutes, captioned</span><b>{SUPPLY}</b></div>
+    <div class="sk-ph sk-video" style="background-image: linear-gradient(rgba(29,46,34,.55), rgba(29,46,34,.55)), url('/assets/laura-speaking-camera.jpg');"><span>Speaker reel, 2 to 3 minutes, captioned</span><b>{SUPPLY}</b></div>
     <p class="sk-more">Want to see more? Watch a longer segment of Laura live: <span class="sk-inline-ph">link, 8 to 15 minutes uninterrupted ({SUPPLY})</span></p>
   </section>
 
@@ -286,7 +284,7 @@ const SUPPLY = 'LAURA TO SUPPLY';
   .sk-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .sk-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--forest); border-radius: 40px; font: 600 15px/1 var(--sans); color: var(--forest); }
   .sk-ghost:hover { background: var(--forest); color: var(--white); }
-  .sk-hero-photo { aspect-ratio: 4 / 5; border-radius: 28px; }
+  .sk-hero-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; }
 
   .sk-cred { background: var(--forest); color: var(--paper); }
   .sk-cred ul { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
@@ -297,7 +295,8 @@ const SUPPLY = 'LAURA TO SUPPLY';
   .sk-head { max-width: 760px; }
   .sk-head h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.22 var(--serif); color: var(--forest); }
   .sk-head .body-copy { margin-top: 12px; }
-  .sk-video { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: 24px; font-size: 17px; }
+  .sk-video { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: 24px; font-size: 17px; background-size: cover; background-position: center 30%; color: var(--paper); }
+  .sk-video b { color: #E2BE84; }
   .sk-more { margin-top: 16px; font: 400 16px/1.7 var(--sans); color: var(--ink-soft); }
 
   .sk-talks { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
