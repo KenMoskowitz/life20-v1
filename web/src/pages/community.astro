@@ -89,7 +89,7 @@ const jsonLd = graph(
     <h1 class="dz-enter" style="--dz-enter-delay:0.08s">Success is in how we practice living.</h1>
     <p class="cm-lede dz-enter" style="--dz-enter-delay:0.16s">We can go after big goals with our whole heart, and still live a rich life on the way there. Come practice with us.</p>
     <div class="cm-cta dz-enter" style="--dz-enter-delay:0.24s">
-      <a class="btn-primary" href={JOIN_URL} data-join>Join free &rarr;</a>
+      <a class="btn-primary" href={JOIN_URL} data-join="hero">Join the community free &rarr;</a>
       <p class="cm-small">Free &middot; Two hosts, one conversation &middot; On Circle</p>
     </div>
   </section>
@@ -114,6 +114,10 @@ const jsonLd = graph(
         <p>Tim helps people live more fully while they pursue what matters. He calls his style compassionate provocation: a kind question that loosens an old rule, asked with enough care to stay curious about the answer.</p>
       </div>
     </div>
+    <div class="cm-mid dz-reveal">
+      <a class="btn-primary" href={JOIN_URL} data-join="hosts">Join Laura and Tim &rarr;</a>
+      <p class="cm-small">Free &middot; Two hosts, one conversation</p>
+    </div>
   </section>
 
   <section class="section wrap wb-section-tight">
@@ -124,6 +128,10 @@ const jsonLd = graph(
       <p class="body-copy">Goals still matter. They give us direction. And the hard parts along the way, the doubt, the fear, the setbacks, are not just in the way. They are where we get to practice.</p>
       <p class="body-copy">The research backs this up. When people are kind to themselves after a mistake, they try harder to improve, not less (Breines &amp; Chen, 2012). People who accept their hard feelings, instead of judging them, tend to have better wellbeing (Ford et al., 2018). And close, warm connection is one of the strongest things we know of for a long, healthy life (Holt-Lunstad et al., 2010).</p>
       <p class="body-copy">We don't have to do this alone.</p>
+    </div>
+    <div class="cm-mid dz-reveal">
+      <a class="btn-primary" href={JOIN_URL} data-join="why">Start enjoying the road &rarr;</a>
+      <p class="cm-small">Free &middot; Big goals, a rich life on the way there</p>
     </div>
   </section>
 
@@ -137,6 +145,10 @@ const jsonLd = graph(
         </div>
       ))}
     </div>
+    <div class="cm-mid dz-reveal">
+      <a class="btn-primary" href={JOIN_URL} data-join="beliefs">Practice this with us &rarr;</a>
+      <p class="cm-small">Kinder to ourselves, braver with our goals</p>
+    </div>
   </section>
 
   <section class="section wrap wb-section-tight">
@@ -149,6 +161,10 @@ const jsonLd = graph(
           <p>{item.body}</p>
         </div>
       ))}
+    </div>
+    <div class="cm-mid dz-reveal">
+      <a class="btn-primary" href={JOIN_URL} data-join="inside">Get this week’s practice prompt &rarr;</a>
+      <p class="cm-small">Free &middot; Join on Circle in a minute</p>
     </div>
   </section>
 
@@ -169,7 +185,7 @@ const jsonLd = graph(
     <div class="cm-close dz-reveal">
       <h2>What would we like to spend our lives practicing?</h2>
       <p class="body-copy">Come find out with us. We're glad you're here.</p>
-      <a class="btn-primary" href={JOIN_URL} data-join>Join free &rarr;</a>
+      <a class="btn-primary" href={JOIN_URL} data-join="close">Come practice with us &rarr;</a>
     </div>
   </section>
 </BaseLayout>
@@ -177,7 +193,7 @@ const jsonLd = graph(
 <script is:inline>
   document.querySelectorAll('[data-join]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.l20track) window.l20track('community_join_click', { content_name: 'Life 2.0 Community' });
+      if (window.l20track) window.l20track('community_join_click', { content_name: 'Life 2.0 Community', button: a.dataset.join });
       if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Life 2.0 Community' });
     });
   });
@@ -224,6 +240,7 @@ const jsonLd = graph(
   .cm-faq summary { cursor: pointer; font: 500 20px/1.4 var(--serif); color: var(--forest); }
   .cm-faq p { margin-top: 10px; font: 400 17px/1.6 var(--sans); color: var(--ink-soft); }
 
+  .cm-mid { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .cm-close { max-width: 720px; margin: 0 auto; text-align: center; }
   .cm-close h2 { font: 500 clamp(30px, 3.6vw, 46px)/1.2 var(--serif); color: var(--forest); }
   .cm-close .body-copy { margin: 16px auto 28px; }
