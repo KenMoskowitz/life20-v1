@@ -32,6 +32,7 @@ Direction set Dec 2026: Laura wants to be known for helping people name a tangib
 - Simple words, short sentences. A twelve-year-old could follow it.
 - Ground claims in real research, delivered through story and feeling.
 - End soft: encouragement or comfort, never a challenge.
+- No fluffy lines (Dec 21, 2026): not "a life that feels as good as it looks" or "lives worth living". Say it plainly, e.g. "lives where achievement and fulfillment are both possible".
 - No em dashes. No "not X, not Y, but Z". No AI tells (delve, crucial, pivotal, robust, seamless, landscape, tapestry, "Here's the thing", "Hope this helps").
 - Ask Laura before using any personal or family story on the site.
 - Approved positioning (Dec 21, 2026 speaker brief): "co-owner of eight home service companies doing over $170M through Clover Holdings" and "former Chief People Officer at Clover Growth Partners" (stepped out of the operating role April 2026). Never mention an ownership percentage. Older pages still say "the home service companies Josh and I are involved in" and "on track"; ask Laura before changing those.
