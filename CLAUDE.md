@@ -36,7 +36,7 @@ Direction set Dec 2026: Laura wants to be known for helping people name a tangib
 - No em dashes. No "not X, not Y, but Z". No AI tells (delve, crucial, pivotal, robust, seamless, landscape, tapestry, "Here's the thing", "Hope this helps").
 - Ask Laura before using any personal or family story on the site.
 - Approved positioning (Dec 21, 2026 speaker brief): "co-owner of eight home service companies doing over $170M through Clover Holdings" and "former Chief People Officer at Clover Growth Partners" (stepped out of the operating role April 2026). Never mention an ownership percentage. Older pages still say "the home service companies Josh and I are involved in" and "on track"; ask Laura before changing those.
-- Approved for speaker copy (Dec 21, 2026): "asleep at the wheel", "Graduate of the Year", and the read-aloud introduction in the speaker kit. Speaking email: laura@thelife20.com.
+- Approved for speaker copy (Dec 21, 2026): "asleep at the wheel", "Graduate of the Year", and the read-aloud introduction in the speaker kit. Speaking email: laura@thelife20.com. Fees: never state a fee; ask the organizer for their budget.
 - Laura's Four A's, always in this order: Awareness, Alignment, Agency, Action.
 - When she shares something personal that would make good site content, flag it.
 
