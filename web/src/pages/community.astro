@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, laura, organization, PERSON_ID, SITE } from '../data/schema';
+
+// The free community Laura runs with Tim (thelife20.com/community).
+// One job: get people to join. Every Join button goes to /join, which
+// redirects to the Circle invite (see vercel.json), so the Circle link
+// only ever lives in one place.
+//
+// The language comes from "Success as a Practice of Living", the philosophy
+// Laura and Tim share. Anything marked DRAFT is waiting on Laura and Tim.
+const JOIN_URL = '/join';
+
+const title = 'The Life 2.0 Community | Free with Laura Kelly';
+const description =
+  'A free community with Laura Kelly and Dr. Tim. Honest conversations, a weekly practice prompt, and people who want more from life without waiting to enjoy it.';
+
+const beliefs = [
+  {
+    usual: 'Close the gap between where we are and where we want to be.',
+    ours: 'Go after what we want without feeling like we are not enough yet.',
+  },
+  {
+    usual: 'Become the best version of ourselves.',
+    ours: 'Get kinder to the person we already are.',
+  },
+  {
+    usual: 'Conquer our fears.',
+    ours: 'Learn to walk with fear, and practice courage anyway.',
+  },
+  {
+    usual: 'Work hard now so we can enjoy life later.',
+    ours: 'The work is part of the life we get to enjoy.',
+  },
+];
+
+const inside = [
+  {
+    title: 'A practice prompt each week',
+    body: 'A small thing to try in real life, then come back and share how it went. Less journaling, more living.',
+  },
+  {
+    title: 'Honest conversations',
+    body: 'Laura and Tim talk through real questions, and we all join in. Every conversation is recorded, so we can watch live or catch up later.',
+  },
+  {
+    title: 'People who get it',
+    body: 'When one of us explores something, it often opens a door for someone else. The group learns together.',
+  },
+];
+
+const questions = [
+  {
+    q: 'Is it really free?',
+    a: 'Yes. Joining costs nothing.',
+  },
+  {
+    q: 'Do I have to show up live?',
+    a: 'No. Conversations are recorded, so we can join when life allows.',
+  },
+  {
+    q: 'Is this therapy?',
+    a: 'No. It is a community for growth and good conversation. It is not therapy or treatment, and it does not replace care from a professional.',
+  },
+  {
+    q: 'What is Circle?',
+    a: 'Circle is the app our community lives in. It works in a web browser and on our phones.',
+  },
+];
+
+const jsonLd = graph(
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE}/community#webpage`,
+    name: 'The Life 2.0 Community',
+    description,
+    url: `${SITE}/community`,
+    author: { '@id': PERSON_ID },
+  },
+  laura,
+  organization,
+);
+---
+<BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/community" jsonLd={jsonLd}>
+  <section class="cm-hero wrap">
+    <div class="eyebrow eyebrow-center dz-enter">The Life 2.0 Community &middot; Free</div>
+    <h1 class="dz-enter" style="--dz-enter-delay:0.08s">Success is in how we practice living.</h1>
+    <p class="cm-lede dz-enter" style="--dz-enter-delay:0.16s">We can go after big goals with our whole heart, and still live a rich life on the way there. Come practice with us.</p>
+    <div class="cm-cta dz-enter" style="--dz-enter-delay:0.24s">
+      <a class="btn-primary" href={JOIN_URL} data-join>Join free &rarr;</a>
+      <p class="cm-small">Free &middot; With Laura Kelly and Dr. Tim &middot; On Circle</p>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="cm-why dz-reveal">
+      <div class="eyebrow">Why we made this</div>
+      <h2>Reaching a goal is one small moment. The road there is most of our life.</h2>
+      <p class="body-copy">Many of us spent years learning how to achieve. Far fewer of us learned how to live well while we do it. So we wait. We tell ourselves we can rest, enjoy and feel enough once we get there.</p>
+      <p class="body-copy">Goals still matter. They give us direction. And the hard parts along the way, the doubt, the fear, the setbacks, are not just in the way. They are where we get to practice.</p>
+      <p class="body-copy">The research backs this up. When people are kind to themselves after a mistake, they try harder to improve, not less (Breines &amp; Chen, 2012). People who accept their hard feelings, instead of judging them, tend to have better wellbeing (Ford et al., 2018). And close, warm connection is one of the strongest things we know of for a long, healthy life (Holt-Lunstad et al., 2010).</p>
+      <p class="body-copy">We don't have to do this alone.</p>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="eyebrow dz-reveal">What we believe</div>
+    <div class="cm-beliefs">
+      {beliefs.map((b, i) => (
+        <div class="cm-belief dz-reveal" style={`--dz-delay:${Math.min(i * 0.1, 0.4)}s`}>
+          <p class="cm-usual">Instead of: {b.usual}</p>
+          <p class="cm-ours">{b.ours}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="eyebrow dz-reveal">What happens inside</div>
+    <div class="cm-grid">
+      {inside.map((item, i) => (
+        <div class="cm-card dz-reveal dz-lift" style={`--dz-delay:${Math.min(i * 0.12, 0.4)}s`}>
+          <span class="wb-num">{`0${i + 1}`}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+    <p class="cm-draft">DRAFT: how often we meet live goes here once Laura and Tim decide.</p>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="eyebrow dz-reveal">Your hosts</div>
+    <div class="cm-hosts">
+      <div class="cm-host dz-reveal">
+        <img src="/assets/laura-conversation.jpg" alt="Laura Kelly" loading="lazy" />
+        <h3>Laura Kelly</h3>
+        <p>Founder of Life 2.0. Laura studied psychology and has spent years helping business owners and leaders build a life as good as their business. She brings the drive, the structure and the big goals.</p>
+      </div>
+      <div class="cm-host dz-reveal" style="--dz-delay:0.12s">
+        <div class="cm-photo-draft">DRAFT: Tim's photo</div>
+        <h3>Dr. Tim</h3>
+        <p>DRAFT: two lines about Tim, his work as a therapist, and the warmth and self-compassion he brings. Waiting on Tim's words and his OK.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="eyebrow dz-reveal">Questions</div>
+    <div class="cm-faq">
+      {questions.map((item) => (
+        <details class="dz-reveal">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="cm-close dz-reveal">
+      <h2>What would we like to spend our lives practicing?</h2>
+      <p class="body-copy">Come find out with us. We're glad you're here.</p>
+      <a class="btn-primary" href={JOIN_URL} data-join>Join free &rarr;</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-join]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.l20track) window.l20track('community_join_click', { content_name: 'Life 2.0 Community' });
+      if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Life 2.0 Community' });
+    });
+  });
+</script>
+
+<style>
+  .cm-hero { max-width: 860px; text-align: center; padding-top: clamp(32px, 6vw, 72px); padding-bottom: 24px; }
+  .cm-hero h1 { margin-top: 18px; font: 500 clamp(36px, 5vw, 60px)/1.12 var(--serif); color: var(--forest); }
+  .cm-lede { margin: 22px auto 0; max-width: 640px; font: 400 20px/1.65 var(--sans); color: var(--ink-soft); }
+  .cm-cta { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cm-small { font: 400 15px/1.4 var(--sans); color: var(--ink-soft); }
+
+  .cm-why { max-width: 760px; margin: 0 auto; }
+  .cm-why h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.25 var(--serif); color: var(--forest); }
+  .cm-why .body-copy { margin-top: 18px; }
+
+  .cm-beliefs { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .cm-beliefs { grid-template-columns: 1fr; } }
+  .cm-belief { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px; }
+  .cm-usual { font: 400 15px/1.5 var(--sans); color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--gold); }
+  .cm-ours { margin-top: 10px; font: 500 22px/1.35 var(--serif); color: var(--forest); }
+
+  .cm-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .cm-grid { grid-template-columns: 1fr; } }
+  .cm-card { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+  .cm-card h3 { margin-top: 14px; font: 500 22px/1.3 var(--serif); color: var(--forest); }
+  .cm-card p { margin-top: 10px; font: 400 17px/1.6 var(--sans); color: var(--ink-soft); }
+
+  .cm-draft { margin-top: 18px; padding: 12px 16px; border: 1px dashed var(--gold); border-radius: 12px; font: 500 14px/1.5 var(--mono); color: var(--gold); }
+
+  .cm-hosts { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  @media (max-width: 760px) { .cm-hosts { grid-template-columns: 1fr; } }
+  .cm-host img, .cm-photo-draft { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
+  .cm-photo-draft { display: grid; place-items: center; border: 1px dashed var(--gold); font: 500 14px/1.5 var(--mono); color: var(--gold); }
+  .cm-host h3 { margin-top: 18px; font: 500 26px/1.2 var(--serif); color: var(--forest); }
+  .cm-host p { margin-top: 10px; font: 400 17px/1.6 var(--sans); color: var(--ink-soft); }
+
+  .cm-faq { margin-top: 20px; max-width: 760px; }
+  .cm-faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .cm-faq summary { cursor: pointer; font: 500 20px/1.4 var(--serif); color: var(--forest); }
+  .cm-faq p { margin-top: 10px; font: 400 17px/1.6 var(--sans); color: var(--ink-soft); }
+
+  .cm-close { max-width: 720px; margin: 0 auto; text-align: center; }
+  .cm-close h2 { font: 500 clamp(30px, 3.6vw, 46px)/1.2 var(--serif); color: var(--forest); }
+  .cm-close .body-copy { margin: 16px auto 28px; }
+</style>
