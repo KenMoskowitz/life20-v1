@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { graph, laura, organization, PERSON_ID, SITE } from '../data/schema';
 
-// The free community Laura runs with Tim (thelife20.com/community).
+// The free community Laura and Tim host together (thelife20.com/community).
+// Tim is an equal host, so the page gives him the same weight as Laura.
 // One job: get people to join. Every Join button goes to /join, which
 // redirects to the Circle invite (see vercel.json), so the Circle link
 // only ever lives in one place.
@@ -11,9 +12,9 @@ import { graph, laura, organization, PERSON_ID, SITE } from '../data/schema';
 // Laura and Tim share. Anything marked DRAFT is waiting on Laura and Tim.
 const JOIN_URL = '/join';
 
-const title = 'The Life 2.0 Community | Free with Laura Kelly';
+const title = 'The Life 2.0 Community | Free with Laura Kelly and Dr. Tim Kershenstine';
 const description =
-  'A free community with Laura Kelly and Dr. Tim. Honest conversations, a weekly practice prompt, and people who want more from life without waiting to enjoy it.';
+  'A free community hosted by Laura Kelly and Dr. Tim Kershenstine. Honest conversations, a weekly practice prompt, and people who want more from life without waiting to enjoy it.';
 
 const beliefs = [
   {
@@ -83,12 +84,34 @@ const jsonLd = graph(
 ---
 <BaseLayout title={title} description={description} canonicalUrl="https://thelife20.com/community" jsonLd={jsonLd}>
   <section class="cm-hero wrap">
-    <div class="eyebrow eyebrow-center dz-enter">The Life 2.0 Community &middot; Free</div>
+    <div class="eyebrow eyebrow-center dz-enter">A free community with Laura Kelly &amp; Dr. Tim Kershenstine</div>
     <h1 class="dz-enter" style="--dz-enter-delay:0.08s">Success is in how we practice living.</h1>
     <p class="cm-lede dz-enter" style="--dz-enter-delay:0.16s">We can go after big goals with our whole heart, and still live a rich life on the way there. Come practice with us.</p>
     <div class="cm-cta dz-enter" style="--dz-enter-delay:0.24s">
       <a class="btn-primary" href={JOIN_URL} data-join>Join free &rarr;</a>
-      <p class="cm-small">Free &middot; With Laura Kelly and Dr. Tim &middot; On Circle</p>
+      <p class="cm-small">Free &middot; Two hosts, one conversation &middot; On Circle</p>
+    </div>
+  </section>
+
+  <section class="section wrap wb-section-tight">
+    <div class="cm-hosts-head dz-reveal">
+      <div class="eyebrow eyebrow-center">Your hosts</div>
+      <h2>Two guides. One conversation.</h2>
+      <p class="body-copy">Laura brings the drive. Tim brings the self-compassion. Together we hold both: wanting more from life, and enjoying the life we already have.</p>
+    </div>
+    <div class="cm-hosts">
+      <div class="cm-host dz-reveal">
+        <img src="/assets/team-laura.jpg" alt="Laura Kelly" loading="lazy" />
+        <h3>Laura Kelly</h3>
+        <p class="cm-role">Founder of Life 2.0</p>
+        <p>Laura studied psychology and has spent years helping business owners and leaders build a life as good as their business. She helps us name what we want, make a plan and find the courage to go after it.</p>
+      </div>
+      <div class="cm-host dz-reveal" style="--dz-delay:0.12s">
+        <img src="/assets/tim-kershenstine.jpg" alt="Dr. Tim Kershenstine" loading="lazy" />
+        <h3>Dr. Tim Kershenstine</h3>
+        <p class="cm-role">Coach, Ph.D.</p>
+        <p>Tim helps people live more fully while they pursue what matters. He calls his style compassionate provocation: a kind question that loosens an old rule, asked with enough care to stay curious about the answer.</p>
+      </div>
     </div>
   </section>
 
@@ -129,21 +152,6 @@ const jsonLd = graph(
     <p class="cm-draft">DRAFT: how often we meet live goes here once Laura and Tim decide.</p>
   </section>
 
-  <section class="section wrap wb-section-tight">
-    <div class="eyebrow dz-reveal">Your hosts</div>
-    <div class="cm-hosts">
-      <div class="cm-host dz-reveal">
-        <img src="/assets/laura-conversation.jpg" alt="Laura Kelly" loading="lazy" />
-        <h3>Laura Kelly</h3>
-        <p>Founder of Life 2.0. Laura studied psychology and has spent years helping business owners and leaders build a life as good as their business. She brings the drive, the structure and the big goals.</p>
-      </div>
-      <div class="cm-host dz-reveal" style="--dz-delay:0.12s">
-        <div class="cm-photo-draft">DRAFT: Tim's photo</div>
-        <h3>Dr. Tim</h3>
-        <p>DRAFT: two lines about Tim, his work as a therapist, and the warmth and self-compassion he brings. Waiting on Tim's words and his OK.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="section wrap wb-section-tight">
     <div class="eyebrow dz-reveal">Questions</div>
@@ -200,10 +208,14 @@ const jsonLd = graph(
 
   .cm-draft { margin-top: 18px; padding: 12px 16px; border: 1px dashed var(--gold); border-radius: 12px; font: 500 14px/1.5 var(--mono); color: var(--gold); }
 
-  .cm-hosts { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .cm-hosts { margin: 32px auto 0; max-width: 860px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
   @media (max-width: 760px) { .cm-hosts { grid-template-columns: 1fr; } }
-  .cm-host img, .cm-photo-draft { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
-  .cm-photo-draft { display: grid; place-items: center; border: 1px dashed var(--gold); font: 500 14px/1.5 var(--mono); color: var(--gold); }
+  .cm-hosts-head { max-width: 680px; margin: 0 auto; text-align: center; }
+  .cm-hosts-head h2 { margin-top: 14px; font: 500 clamp(28px, 3.2vw, 40px)/1.25 var(--serif); color: var(--forest); }
+  .cm-hosts-head .body-copy { margin-top: 14px; }
+  .cm-host { text-align: center; }
+  .cm-host img { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 24px; }
+  .cm-role { margin-top: 6px !important; font: 600 13px/1.4 var(--mono) !important; letter-spacing: .05em; text-transform: uppercase; color: var(--gold) !important; }
   .cm-host h3 { margin-top: 18px; font: 500 26px/1.2 var(--serif); color: var(--forest); }
   .cm-host p { margin-top: 10px; font: 400 17px/1.6 var(--sans); color: var(--ink-soft); }
 
