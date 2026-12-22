@@ -31,20 +31,8 @@ const credibility = [
 
 const talks = [
   {
-    title: 'Success Is How an Ordinary Tuesday Feels',
-    format: 'Keynote, 45 to 50 minutes, plus Q+A',
-    audience: 'For owners, leaders and teams who have hit the goals and still feel something is missing.',
-    body: 'Most people work incredibly hard without ever deciding what they want life to feel like. Laura shares her own story of a life that looked perfect on paper, and a simple question that changes the conversation: What do you want an ordinary Tuesday to feel like?',
-    lead: 'Attendees leave knowing how to:',
-    outcomes: [
-      'Name the gap between how life looks and how it feels',
-      'Ask what they want an ordinary Tuesday to feel like',
-      'See that ambition and fulfillment can live together',
-      'Choose one practice to carry into the week ahead',
-    ],
-  },
-  {
-    title: 'Stop White-Knuckling Growth: How to Build High-Agency Cultures Without Losing Yourself',
+    title: 'Your Business Will Never Outgrow You',
+    subtitle: 'How to Scale a Company Without Burning Out Yourself or the People Who Built It',
     format: '60-minute interactive breakout',
     audience: 'For contractor owners, managers and people leaders growing fast.',
     body: 'Growth is supposed to create more freedom. Instead, many owners end up carrying every hard decision while good people quietly burn out. Laura draws on her operator and people leadership experience in home services to show why the strain shows up right when a company starts succeeding.',
@@ -57,7 +45,36 @@ const talks = [
     ],
   },
   {
-    title: 'Leading From the Inside Out: Confidence, Self-Doubt and Agency for Women in Business and the Trades',
+    title: 'The Human at the Top',
+    subtitle: 'Why Culture and Retention Fail When Leaders Are Running on Empty',
+    format: 'Keynote or 60-minute breakout',
+    audience: 'For owners, executives, HR and people leaders.',
+    body: 'We often treat culture problems as people problems. As a former Chief People Officer, Laura has seen how often they start at the top, with a leader who is tired, stretched and running on adrenaline. Gallup research finds that managers account for 70% of the difference in how engaged a team is. When the person at the top is steadier, everyone feels it.',
+    lead: 'Attendees leave knowing how to:',
+    outcomes: [
+      'See how a leader’s state shows up in culture and retention',
+      'Spot the early signs of a leader running on empty',
+      'Apply the Four A’s, Awareness, Alignment, Agency, Action, to how they lead',
+      'Choose one change their team will feel this month',
+    ],
+  },
+  {
+    title: 'The Ordinary Tuesday Test',
+    subtitle: 'Redefining Success for Leaders Who Hit the Goals and Still Feel Something Is Missing',
+    format: 'Keynote, 45 to 50 minutes, plus Q+A',
+    audience: 'For owners, leaders and teams.',
+    body: 'Most people work incredibly hard without ever deciding what they want life to feel like. Laura shares her own story of a life that looked perfect on paper, and a simple question that changes the conversation: What do you want an ordinary Tuesday to feel like?',
+    lead: 'Attendees leave knowing how to:',
+    outcomes: [
+      'Name the gap between how life looks and how it feels',
+      'Ask what they want an ordinary Tuesday to feel like',
+      'See that ambition and fulfillment can live together',
+      'Choose one practice to carry into the week ahead',
+    ],
+  },
+  {
+    title: 'Leading From the Inside Out',
+    subtitle: 'Confidence, Self-Doubt and Agency for Women in Business and the Trades',
     format: 'Interactive session or workshop, 45 to 75 minutes',
     audience: 'For women in trades, women business owners and emerging leaders.',
     body: 'Self-doubt rarely shows up on a schedule. Laura helps women see the stories that shrink their confidence under pressure, and build a kinder, steadier relationship with who they already are.',
@@ -72,7 +89,7 @@ const talks = [
 ];
 
 const programText = (t: (typeof talks)[number]) =>
-  [t.title, t.format, t.audience, '', t.body, '', t.lead, ...t.outcomes.map((o) => `- ${o}`)].join('\n');
+  [`${t.title}: ${t.subtitle}`, t.format, t.audience, '', t.body, '', t.lead, ...t.outcomes.map((o) => `- ${o}`)].join('\n');
 
 const organizerPoints = [
   { title: 'Educational, never promotional', body: 'Every session is educational and non-promotional. Laura does not sell from the stage.' },
@@ -140,6 +157,7 @@ const SUPPLY = 'LAURA TO SUPPLY';
         <article class="sk-talk">
           <p class="sk-format">{t.format}</p>
           <h3>{t.title}</h3>
+          <p class="sk-sub">{t.subtitle}</p>
           <p class="sk-aud">{t.audience}</p>
           <p class="sk-body">{t.body}</p>
           <p class="sk-lead">{t.lead}</p>
@@ -299,14 +317,15 @@ const SUPPLY = 'LAURA TO SUPPLY';
   .sk-video b { color: #E2BE84; }
   .sk-more { margin-top: 16px; font: 400 16px/1.7 var(--sans); color: var(--ink-soft); }
 
-  .sk-talks { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  @media (max-width: 1060px) { .sk-talks { grid-template-columns: 1fr; } }
+  .sk-talks { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 860px) { .sk-talks { grid-template-columns: 1fr; } }
   .sk-talk { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; }
   .sk-format { font: 600 13px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--gold); }
   .sk-talk h3 { margin-top: 12px; font: 500 24px/1.25 var(--serif); color: var(--forest); }
   .sk-aud { margin-top: 12px; font: 600 15px/1.5 var(--sans); color: var(--forest); }
   .sk-body { margin-top: 10px; font: 400 16px/1.6 var(--sans); color: var(--ink-soft); }
   .sk-lead { margin-top: 18px; font: 600 15px/1.5 var(--sans); color: var(--ink); }
+  .sk-sub { margin-top: 6px; font: italic 500 17px/1.4 var(--serif); color: var(--ink-soft); }
   .sk-talk ul { margin: 8px 0 0; padding-left: 18px; }
   .sk-talk li { margin-top: 6px; font: 400 16px/1.55 var(--sans); color: var(--ink-soft); }
   .sk-talk-actions { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
